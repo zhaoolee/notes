@@ -34,7 +34,7 @@ test("CHANGELOG 使用固定的人类可读格式记录未发布与正式版本"
   assert.match(changelog, /^# 更新日志\n/);
   assert.equal(
     secondLevelHeadings[latestReleaseIndex],
-    `[${packageVersion.version}] - 2026-11-28`,
+    `[${packageVersion.version}] - 2026-12-07`,
   );
   assert.ok(categoryHeadings.length > 0);
 
@@ -172,6 +172,12 @@ test("changelog 解析器保留便签分节并解析版本比较链接", () => {
     heading: string;
     content: RegExp[];
   }> = [
+    {
+      version: "1.21.1",
+      heading:
+        "[1.21.1](https://github.com/zhaoolee/notes/compare/1.21.0...1.21.1) - 2026-12-07",
+      content: [/Title/, /保留正文焦点和选区/],
+    },
     {
       version: "1.21.0",
       heading:

@@ -2,6 +2,12 @@
 
 本文件记录锤子便签中值得用户关注的变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.21.1] - 2026-12-07
+
+### 修复
+
+- 修复 iPhone 键盘弹出时，点按 `# Title` 等 Markdown 快捷按钮导致键盘收起、标记未写入的问题。快捷操作保留正文焦点和选区。
+
 ## [1.21.0] - 2026-11-28
 
 ### 新增
@@ -580,6 +586,7 @@
 
 [1.14.1]: https://github.com/zhaoolee/notes/compare/1.14.0...1.14.1
 
+[1.21.1]: https://github.com/zhaoolee/notes/compare/1.21.0...1.21.1
 [1.21.0]: https://github.com/zhaoolee/notes/compare/1.20.6...1.21.0
 [1.20.6]: https://github.com/zhaoolee/notes/compare/1.20.5...1.20.6
 [1.20.5]: https://github.com/zhaoolee/notes/compare/1.20.4...1.20.5

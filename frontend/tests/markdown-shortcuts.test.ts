@@ -160,7 +160,15 @@ test("移动端快速输入栏保持原版五等分、尺寸和键盘联动结�
   }
   assert.match(
     editorSource,
-    /window\.visualViewport[\s\S]*baselineHeight - viewportHeight > 80[\s\S]*className="markdown-quick-input"[\s\S]*onPointerDown=\{\(event\) => \{\s*event\.preventDefault\(\);/s,
+    /window\.visualViewport[\s\S]*baselineHeight - viewportHeight > 80[\s\S]*className="markdown-quick-input"/s,
+  );
+  const toolbar = editorSource
+    .split('className="markdown-quick-input"')[1]
+    .split("</button>")[0];
+  assert.match(toolbar, /onPointerDown=\{\(event\) => \{\s*event\.preventDefault\(\);/);
+  assert.match(
+    toolbar,
+    /onTouchEnd=\{\(event\) => \{[\s\S]*event\.preventDefault\(\);[\s\S]*handleMarkdownShortcut\(shortcut\.action\);[\s\S]*onClick=\{\(\) => handleMarkdownShortcut\(shortcut\.action\)\}/,
   );
   assert.match(
     styles,

@@ -1551,6 +1551,24 @@ export const EditorPanel = forwardRef<EditorPanelHandle, EditorPanelProps>(funct
               onPointerDown={(event) => {
                 event.preventDefault();
               }}
+              onTouchEnd={(event) => {
+                if (
+                  !event.cancelable ||
+                  event.touches.length !== 0 ||
+                  event.changedTouches.length !== 1
+                ) {
+                  return;
+                }
+
+                // Apply the shortcut before iOS can blur the textarea and remove the toolbar.
+                event.preventDefault();
+                const { clientX, clientY } = event.changedTouches[0];
+                const releasedOn = document.elementFromPoint(clientX, clientY);
+
+                if (event.currentTarget.contains(releasedOn)) {
+                  handleMarkdownShortcut(shortcut.action);
+                }
+              }}
               onClick={() => handleMarkdownShortcut(shortcut.action)}
             >
               {shortcut.label}
